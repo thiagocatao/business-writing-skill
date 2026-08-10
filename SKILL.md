@@ -1,10 +1,12 @@
 ---
 name: business-writing
 description: >
-  Apply this skill whenever the user asks Codex to write, draft, edit, rewrite, improve, or review
-  any business text. This includes PRDs, strategy docs, Workplace posts, Slack messages, emails,
-  one-pagers, executive summaries, meeting notes, presentations, proposals, performance reviews,
-  job descriptions, or any professional communication. Also trigger when the user says things like
+  Apply this skill whenever the user asks to write, draft, edit, rewrite, improve, or review any
+  business text. This includes PRDs, specs, design docs, technical documentation, engineering
+  docs, RFCs, strategy docs, Workplace posts, Slack messages, emails, one-pagers, executive
+  summaries, meeting notes, presentations, proposals, performance reviews, job descriptions, or any
+  professional communication. Also trigger when the user asks to write or review a spec, design doc,
+  or technical/engineering documentation, or says things like
   "make this cleaner", "tighten this up", "does this sound good?", "rewrite this", or pastes a block
   of text asking for feedback. Do NOT use for creative fiction, academic essays, or personal writing
   unless the user asks for a business-style treatment.
@@ -179,6 +181,59 @@ Business writing often fails because the ask is buried or absent.
 - Subject line = the email in 8 words or fewer. Include the ask if there is one: "Feedback needed: launch plan (by Fri)"
 - One email, one topic.
 - If you need three things, number them. Don't write three separate emails.
+
+### Technical documentation (specs, design docs, engineering docs)
+
+The rules above still apply, but engineering docs fail in a specific way: they're
+**too condensed**. The author already holds all the context, so they compress. The reader
+doesn't, so they drown. A good spec is not the shortest document that contains the facts;
+it's the shortest document a reader can *follow without already knowing the answer*.
+
+Distilled from *Docs for Developers* (Bhatti et al.), the Diátaxis framework (Procida), and
+Spolsky's *Painless Functional Specifications*, combined with the business-writing rules above:
+
+**Know exactly who reads this, and open with what they need to start.**
+- Name the reader and their goal in the first lines: "For backend engineers implementing the
+  webhook consumer. You should know how our retry queue works." A reader who can't tell in ten
+  seconds whether a doc is for them will bounce or, worse, guess.
+- State prerequisites, scope, and non-goals up front. "This covers the API contract, not the
+  data migration" saves more time than any diagram.
+
+**Don't blend the four doc types. That's the #1 cause of dense, unreadable specs.** (Diátaxis)
+- **Tutorial**: teaches a beginner by doing (learning-oriented).
+- **How-to**: steps to accomplish one real task (problem-oriented).
+- **Reference**: the exhaustive contract of fields, params, and errors (information-oriented).
+- **Explanation**: the *why* of rationale, tradeoffs, and design decisions (understanding-oriented).
+- A spec that interleaves "here's why we chose Kafka" with "here's every config field" forces
+  every reader through everyone else's content. Separate them with headers, or into sections.
+
+**Give ideas room to breathe.** (The core fix for "hard to read.")
+- One concept per paragraph. If a paragraph introduces two mechanisms, split it.
+- Use whitespace and headers as navigation, letting a reader skip to the part they need and stop
+  reading when they have enough. Progressive disclosure: summary, then detail, then edge cases.
+- Resist the wall of text and the wall of bullets equally. A dense bulleted spec is still dense.
+
+**State the *why* before the *what*.**
+- Motivation before mechanism. "We debounce because clinics double-click submit under load"
+  makes the next twenty lines of implementation obvious. Requirements without rationale get
+  cargo-culted or silently dropped.
+
+**Every abstraction earns a concrete example.** (Show, don't just tell.)
+- Pair each rule, field, or requirement with a worked example: a sample request/response, a
+  real value, a before/after. Prefer a runnable example over a formal description.
+- If something has more than ~3 moving parts or any ordering/timing, draw it. A sequence or
+  flow diagram beats a paragraph the reader has to simulate in their head.
+
+**Make requirements testable and unambiguous.** (Spec discipline.)
+- "Users can filter transactions by date range", not "filtering is improved."
+- Define every term and expand every acronym on first use. The author's "obvious" is the new
+  joiner's blocker. Don't assume shared context the reader may not have.
+- Specify the unhappy paths: errors, empty states, limits, what happens on failure. A spec that
+  only describes success is half a spec.
+
+**Write for the reader who joins in month six.**
+- No undated "currently", no "as discussed", no "the new flow" (new versus what?). Date decisions
+  and link the source. Docs rot, so say who owns this doc and when it was last true.
 
 ---
 
